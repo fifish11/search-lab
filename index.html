@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f7ed"><meta name="description" content="我的人工智能学习手记：用一个可解释的小型搜索引擎，探索关键词、倒排索引、BM25 与语义检索。"><title>云端寻知所 · 搜索引擎学习手记</title><style>:root{--paper:#f7f7ed;--paper2:#eff2e5;--ink:#263e32;--green:#456b49;--sage:#809467;--muted:#687965;--line:#d5ddc9;--gold:#dbbd65;--cream:#fffdf4;--mono:Consolas,monospace}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.85 'Microsoft YaHei','PingFang SC',system-ui,sans-serif}h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,summary{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button,a{ -webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #7b954c;outline-offset:5px}button{border:0}::selection{background:#e6d890}svg{display:block}.mono{font-family:var(--mono)}.muted{color:var(--muted)}.small{font-size:12px}.eyebrow{font:11px/1.7 var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--sage);margin-bottom:24px}.site-head{height:88px;position:fixed;inset:0 0 auto;z-index:20;background:#f7f7edf2;backdrop-filter:blur(16px);border-bottom:1px solid #d5ddc96b;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;gap:24px}.brand{display:flex;gap:11px;align-items:center;font-size:15px;font-weight:700;white-space:nowrap}.brand svg{width:33px;height:33px}.brand small{font:8px var(--mono);letter-spacing:.17em;display:block;color:var(--sage);margin-top:2px}.nav{display:flex;gap:30px;font-size:12px;color:var(--muted)}.nav a{position:relative;padding:8px 0}.nav a.active{color:var(--green)}.nav a.active:after{content:'';width:4px;height:4px;border-radius:50%;background:var(--sage);position:absolute;bottom:0;left:50%}.head-tag{font:10px var(--mono);letter-spacing:.07em;color:var(--sage);border:1px solid var(--line);padding:7px 12px;border-radius:30px}.section{position:relative;padding:110px max(6vw,24px) 85px;min-height:94svh;overflow:hidden}.inner{width:100%;max-width:1200px;margin:auto}.hero{min-height:100svh;display:flex;align-items:center;padding-top:130px;background:radial-gradient(ellipse at 74% 50%,#e3e9ce 0,transparent 55%),linear-gradient(110deg,#fbf8eb,#f1f3e4)}.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:20px;align-items:center}.hero h1{font-size:clamp(50px,5.7vw,84px);line-height:1.28;letter-spacing:-.065em;font-weight:800}.hero h1 span{color:var(--sage)}.hero .lead{font-size:16px;color:var(--muted);line-height:2.1;max-width:460px;margin-top:27px}.hero-actions{display:flex;gap:24px;align-items:center;margin-top:33px;flex-wrap:wrap}.primary{display:inline-flex;align-items:center;justify-content:center;gap:28px;border-radius:40px;background:var(--green);padding:13px 26px;color:var(--cream);font-size:14px;min-height:48px;transition:transform .2s,background .2s}.primary:hover{transform:translateY(-2px);background:#35563a}.text-link{font-size:13px;border-bottom:1px solid #a4b38c;padding:6px 0}.hero-meta{display:flex;gap:26px;margin-top:40px;font-size:11px;color:var(--muted)}.hero-meta strong{font:21px var(--mono);display:block;color:var(--green);margin-bottom:3px}.hero-art{position:relative;min-width:0}.hero-art svg{width:115%;margin-left:-5%;height:auto;overflow:visible}.hero-caption{font:italic 12px Georgia,serif;color:var(--sage);text-align:right;padding-right:30px}.hero-bottom{position:absolute;bottom:27px;left:6vw;right:6vw;display:flex;justify-content:space-between;color:var(--sage);font-size:10px;letter-spacing:.1em}.drift{animation:drift 7s ease-in-out infinite}.drift2{animation:drift 9s ease-in-out infinite reverse}@keyframes drift{50%{transform:translateY(-9px)}}.section-title{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:40px}.section-title h2,.notes-copy h2{font-size:clamp(32px,3.5vw,49px);line-height:1.4;letter-spacing:-.05em;font-weight:750}.section-title .eyebrow{margin-bottom:13px}.section-title p{color:var(--muted);font-size:14px;max-width:430px;line-height:1.9}.section-no{font:11px var(--mono);color:var(--sage);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:38px;display:flex;justify-content:space-between;letter-spacing:.08em}.principles{background:var(--paper2)}.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.step{background:#f9faef99;border:1px solid var(--line);border-radius:14px;text-align:left;padding:25px 23px;position:relative;transition:.2s;min-height:200px}.step:hover,.step[aria-pressed=true]{background:var(--cream);border-color:#849b6c;transform:translateY(-3px)}.step-num{font:10px var(--mono);color:var(--sage);display:flex;justify-content:space-between;align-items:center}.step-icon{width:43px;height:43px;color:var(--green);margin:17px 0}.step strong{display:block;font-size:18px;margin-bottom:5px}.step>span:last-child{font-size:12px;color:var(--muted)}.step-detail{display:grid;grid-template-columns:1.1fr 1fr;gap:55px;padding:35px 15px 20px;align-items:start;min-height:235px}.step-detail h3{font-size:24px;margin-bottom:14px}.step-detail p{color:var(--muted);font-size:14px}.detail-code{background:#e5ebd9;border-radius:12px;padding:24px 27px;font-size:13px;line-height:2;color:#4f6846;white-space:pre-wrap;overflow-wrap:anywhere;min-height:150px;margin:0}.scope-note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:17px}.scope-note b{color:var(--green)}.lab{min-height:100svh}.lab-top{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:11px}.status-dot{background:#7c9562;width:6px;height:6px;border-radius:50%}.workbench{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}.search-box{display:flex;align-items:center;border:1px solid #afbf99;border-radius:12px;background:var(--cream);padding:8px 9px 8px 18px;gap:14px;box-shadow:0 5px 20px #53644008}.search-box svg{width:19px;height:19px;flex-shrink:0;color:var(--sage)}.search-box input{border:0;background:none;min-width:0;width:100%;font-size:16px;outline-offset:0}.search-box button{padding:10px 22px;min-height:45px;border-radius:8px;background:var(--green);color:#fffdf4;white-space:nowrap;font-size:13px}.suggestions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:15px 0 23px;font-size:11px;color:var(--muted)}.chip{background:#eaf0df;color:var(--green);border:1px solid transparent;padding:5px 11px;border-radius:25px;font-size:11px;min-height:32px}.chip:hover{border-color:#a1b48b}.result-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;border-top:1px solid var(--line);padding:16px 0}.result-meta select{background:none;border:0;font-size:12px;max-width:135px}.results{display:grid;gap:12px}.result{background:#fffef669;border:1px solid var(--line);border-radius:12px;padding:20px 22px}.result-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font:10px var(--mono);color:var(--sage);margin-bottom:7px}.result h3{font-size:18px;line-height:1.6;margin-bottom:9px}.result p{font-size:12px;color:var(--muted);line-height:1.9}.result details{margin-top:13px;padding-top:10px;border-top:1px solid #dce3d1;font-size:11px;color:var(--muted)}summary{cursor:pointer;color:var(--green);min-height:30px}.result .fulltext{margin:10px 0;font-size:13px}.scorebar{height:3px;border-radius:4px;background:#dce4cf;margin-top:14px;overflow:hidden}.scorebar i{height:100%;display:block;background:#8ca274}mark{background:#e6dd9f80;color:#334f35;border-radius:3px;padding:0 2px}.empty{padding:48px 25px;border:1px dashed #b7c3a5;border-radius:12px;text-align:center;color:var(--muted);font-size:13px}.empty strong{display:block;font-size:20px;color:var(--green);margin-bottom:12px}.side-panel{background:#edf1e2;border:1px solid var(--line);border-radius:13px;padding:23px;margin-bottom:17px}.side-panel h3{font-size:14px;margin-bottom:18px;display:flex;justify-content:space-between}.side-panel h3 span{font:9px var(--mono);color:var(--sage)}.field{display:block;margin-bottom:18px;font-size:12px}.field select{display:block;width:100%;margin-top:7px;background:var(--cream);border:1px solid var(--line);border-radius:7px;padding:8px;font-size:12px}.range-head{display:flex;justify-content:space-between;margin-bottom:6px}.range-head output{font:12px var(--mono);color:var(--green)}input[type=range]{width:100%;accent-color:var(--green);min-height:24px}.check-label{display:flex;gap:10px;font-size:12px;align-items:center;cursor:pointer}.check-label input{width:17px;height:17px;accent-color:var(--green)}.hint{font-size:11px;color:var(--muted);line-height:1.85;margin-top:9px}.divider{border:0;border-top:1px solid var(--line);margin:19px 0}.token-list{display:flex;flex-wrap:wrap;gap:6px;min-height:28px;margin-top:9px}.token{border:1px solid #c5d0b7;border-radius:5px;padding:2px 7px;color:var(--green);font-size:11px;background:#f8faed}.token.expanded{border-style:dashed;background:#eee9cf}.index-list{font-size:11px;color:var(--muted);line-height:2.1;margin-top:12px;overflow-wrap:anywhere}.side-foot{font-size:10px;color:var(--sage);line-height:1.9}.quiet{background:transparent;border:1px solid #b9c7a8;border-radius:25px;padding:9px 17px;font-size:12px;min-height:42px}.quiet:hover{background:#e7edda}.more-row{text-align:center;margin-top:20px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}th{text-align:left;font-size:11px;font-weight:400;color:var(--sage)}td,th{padding:11px 12px;border-bottom:1px solid var(--line)}.contrib{font-size:10px;margin:10px 0}.contrib td,.contrib th{padding:6px}.research{background:var(--paper2)}.study-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}.question{border-top:1px solid #b7c6a3;padding:23px 0}.question-num{font:10px var(--mono);color:var(--sage);margin-bottom:8px}.question h3{font-size:19px;margin-bottom:10px}.question p{font-size:13px;color:var(--muted);line-height:1.95}.question button{margin-top:15px}.eval-box{border:1px solid var(--line);border-radius:14px;background:#fafbf0bd;padding:25px;margin-top:25px}.eval-head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.eval-head h3{font-size:20px}.eval-head .hint{max-width:720px}.eval-head button{white-space:nowrap}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.metric{padding:20px;background:#e9eedc;border-radius:9px}.metric strong{display:block;font:32px var(--mono);color:var(--green);margin:9px 0 5px}.metric small{font-size:11px;color:var(--muted)}.formula{padding:19px 22px;background:#e6ecda;border-radius:8px;font:13px/2 var(--mono);color:#4e6744;margin-top:12px;overflow-wrap:anywhere}.references{margin-top:30px}.references h3{font-size:14px}.references a{font-size:12px;color:var(--green);border-bottom:1px solid #c2ccb3}.references li{padding:6px 0;font-size:12px;color:var(--muted)}.notes-grid{display:grid;grid-template-columns:.85fr 1.1fr;gap:8vw;align-items:start}.notes-copy .eyebrow{margin-bottom:16px}.notes-copy p{margin-top:23px;font-size:14px;color:var(--muted)}.takeaway{border-top:1px solid var(--line);margin-top:27px;padding-top:17px}.takeaway span{display:block;font:10px var(--mono);color:var(--sage);margin-bottom:7px}.takeaway p{margin:0;font-size:13px}.note-form{padding:29px;background:#edf1e3;border:1px solid var(--line);border-radius:14px}.note-form h3{font-size:18px;margin-bottom:20px}.two-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.note-form input[type=text],.note-form textarea{display:block;width:100%;background:#fffdf580;border:1px solid #c8d3b9;border-radius:7px;padding:10px 12px;margin-top:7px;font-size:13px}.note-form textarea{min-height:155px;resize:vertical;line-height:1.9}.note-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:20px}.save-state{font-size:11px;color:var(--muted);margin-top:10px;min-height:21px}.submission{padding:20px 0 0;margin-top:23px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.footer{margin-top:55px;border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:20px;font-size:10px;color:var(--sage)}.footer a{border-bottom:1px solid var(--line)}dialog{max-width:850px;width:calc(100% - 36px);max-height:85svh;border:1px solid #b9c8a5;border-radius:16px;padding:28px;background:var(--paper);color:var(--ink);overscroll-behavior:contain}dialog::backdrop{background:#20332860;backdrop-filter:blur(5px)}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px}.dialog-head h2{font-size:23px}.dialog-head button{border:1px solid var(--line);border-radius:50%;background:transparent;min-width:42px;height:42px;font-size:21px}.corpus-item{padding:20px 0;border-top:1px solid var(--line)}.corpus-item h3{font-size:16px}.corpus-item p{font-size:13px;color:var(--muted);margin-top:7px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--green);color:var(--cream);padding:10px 24px;border-radius:30px;font-size:13px;z-index:50;box-shadow:0 6px 30px #20332820;max-width:90vw;text-align:center}.toast:empty{display:none}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+@media(min-width:1600px){.hero h1{font-size:88px}.section{padding-top:130px;padding-bottom:110px}.inner{max-width:1320px}}
+@media(max-width:1000px){.site-head{padding:0 4vw}.head-tag{display:none}.nav{gap:24px}.hero h1{font-size:58px}.hero-grid{grid-template-columns:1.1fr 1fr}.hero-meta{gap:20px}.workbench{grid-template-columns:minmax(0,1fr) 270px;gap:18px}.pipeline{gap:10px}.step{padding:21px 17px}.step-detail{gap:25px}.notes-grid{gap:35px;grid-template-columns:.85fr 1.1fr}}
+@media(max-width:750px){html{scroll-padding-top:110px}.site-head{height:100px;display:block;padding:14px 22px 6px}.brand{font-size:13px}.brand svg{width:25px;height:25px}.brand small{font-size:7px}.nav{justify-content:space-between;gap:10px;margin-top:7px;font-size:11px}.nav a{padding:4px 3px}.hero{padding-top:140px;padding-bottom:55px;min-height:auto}.hero-grid{grid-template-columns:1fr;gap:30px}.hero h1{font-size:clamp(43px,10vw,64px)}.hero .lead{font-size:14px;max-width:100%;margin-top:20px}.eyebrow{font-size:10px;margin-bottom:18px}.hero-meta{margin-top:25px;gap:30px}.hero-art{max-width:460px;width:100%;margin:-12px auto 14px}.hero-art svg{width:100%;margin:0}.hero-caption{font-size:11px;margin-top:-15px}.hero-bottom{bottom:19px;font-size:9px}.hero-bottom span:last-child{display:none}.section{padding:65px 23px;min-height:auto}.section.hero{padding-top:140px}.section-title{display:block;margin-bottom:28px}.section-title h2,.notes-copy h2{font-size:34px}.section-title p{margin-top:17px;font-size:13px}.section-no{margin-bottom:25px;font-size:10px}.pipeline{grid-template-columns:1fr 1fr;gap:11px}.step{min-height:175px;padding:18px}.step-icon{margin:10px 0;width:32px;height:32px}.step strong{font-size:17px}.step-detail{grid-template-columns:1fr;gap:20px;padding:28px 0 22px;min-height:0}.step-detail h3{font-size:22px}.detail-code{min-height:0;padding:18px;font-size:12px}.workbench{display:flex;flex-direction:column;gap:23px}.lab-main{width:100%}.lab-side{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}.side-panel{padding:18px;margin:0}.side-panel h3{font-size:13px}.side-panel h3 span{display:none}.side-foot{grid-column:1/-1}.search-box{gap:10px;padding-left:13px}.search-box input{font-size:14px}.search-box button{padding:9px 16px}.result{padding:18px}.result h3{font-size:17px}.study-grid{grid-template-columns:1fr;gap:0}.eval-box{padding:19px}.metrics{gap:8px}.metric{padding:14px 12px}.metric strong{font-size:27px}.metric small{font-size:10px}.notes-grid{grid-template-columns:1fr;gap:30px}.note-form{padding:22px}.footer{margin-top:35px;display:block;line-height:2}.lab-top{margin-top:17px}.hero-actions{gap:21px}.primary{font-size:13px;padding:12px 22px}.references ol{padding-left:21px}.table-wrap{margin-top:12px}}
+@media(max-width:420px){.lab-side{grid-template-columns:1fr}.side-panel{padding:21px}.two-fields{grid-template-columns:1fr;gap:0}.hero-meta{gap:25px}.hero-meta strong{font-size:19px}.hero h1{font-size:43px}.hero-actions{gap:17px}.hero-bottom{left:23px}.metric strong{font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{.site-head,.hero-art,.hero-bottom,.lab-side,.hero-actions,.note-actions,.toast,.more-row{display:none}.section{padding:28px 0;min-height:0;break-inside:auto}.hero-grid,.workbench,.study-grid,.notes-grid{display:block}.hero h1{font-size:40px}.inner{max-width:none}.result{break-inside:avoid}.pipeline{grid-template-columns:repeat(4,1fr)}body{font-size:11px}.footer{margin-top:20px}.note-form textarea{min-height:100px}}
+</style></head>
+<body>
+<header class="site-head">
+ <a href="#home" class="brand" aria-label="云端寻知所首页"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M8 27C1 27 1 17 8 16C7 7 20 5 23 12C31 8 38 19 32 24" stroke="#698353" stroke-width="1.6"/><circle cx="22" cy="23" r="8" fill="#edf0dc" stroke="#698353" stroke-width="1.6"/><path d="m28 29 7 7M18 23h8M22 19v8" stroke="#698353" stroke-width="1.6" stroke-linecap="round"/></svg><span>云端寻知所<small>MY LITTLE SEARCH LAB</small></span></a>
+ <nav class="nav" aria-label="主导航"><a href="#home" class="active">首页</a><a href="#principles">原理</a><a href="#lab">实验</a><a href="#research">研究</a><a href="#notes">手记</a></nav>
+ <span class="head-tag">TOPIC 35 / 搜索引擎</span>
+</header>
+<main>
+<section class="section hero" id="home">
+ <div class="inner hero-grid">
+  <div>
+   <div class="eyebrow">A PERSONAL EXPLORATION OF AI · 2026</div>
+   <h1>寻找答案，<br>也理解答案<br><span>如何被找到。</span></h1>
+   <p class="lead">一次关于搜索引擎的小小探索。<br>从输入关键词开始，看看信息怎样被整理、<br>匹配，最后来到我们面前。</p>
+   <div class="hero-actions"><a href="#lab" class="primary">开始这次小实验 <span aria-hidden="true">↗</span></a><a href="#principles" class="text-link">先了解背后的原理 →</a></div>
+   <div class="hero-meta"><div><strong>12</strong>篇教学文档</div><div><strong>03</strong>种检索方法</div><div><strong>07</strong>组对照查询</div></div>
+  </div>
+  <div class="hero-art">
+   <svg viewBox="0 0 600 560" role="img" aria-labelledby="hero-svg-title"><title id="hero-svg-title">小羊坐在云朵上，用放大镜寻找知识；周围的文档连接成搜索网络</title><defs><linearGradient id="cloud" x2="0" y2="1"><stop stop-color="#fffef3"/><stop offset="1" stop-color="#e1e8cc"/></linearGradient><linearGradient id="wool" x2=".8" y2="1"><stop stop-color="#fffdf0"/><stop offset="1" stop-color="#eee8cf"/></linearGradient><linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#aabc81"/><stop offset="1" stop-color="#708b55"/></linearGradient><radialGradient id="glow"><stop stop-color="#e2e9ca" stop-opacity=".8"/><stop offset="1" stop-color="#e2e9ca" stop-opacity="0"/></radialGradient><filter id="shadow"><feGaussianBlur stdDeviation="10"/></filter></defs>
+   <ellipse cx="300" cy="290" rx="260" ry="230" fill="url(#glow)"/>
+   <g stroke="#bbc9a3" stroke-width="1" stroke-dasharray="4 7" fill="none"><ellipse cx="310" cy="275" rx="219" ry="165" transform="rotate(-22 310 275)"/><path d="m135 165 167 57 173-58M302 222l150 110M302 222l-173 88M129 310l35 110M452 332l-55 89"/></g>
+   <g fill="#a4b58c"><circle cx="302" cy="222" r="4"/><circle cx="129" cy="310" r="3"/><circle cx="452" cy="332" r="3"/><circle cx="164" cy="420" r="3"/><circle cx="397" cy="421" r="3"/><circle cx="513" cy="223" r="3"/></g>
+   <g class="drift" transform="rotate(-12 140 155)"><rect x="98" y="105" width="87" height="105" rx="11" fill="#f9faec" stroke="#b5c59c"/><path d="M118 134h38M118 145h48M118 156h28" stroke="#b1c194" stroke-width="3" stroke-linecap="round"/><rect x="117" y="174" width="45" height="17" rx="8" fill="#e2eacb"/><text x="140" y="186" text-anchor="middle" fill="#839968" font-size="8" font-family="monospace">INDEX</text></g>
+   <g class="drift2"><rect x="421" y="115" width="92" height="81" rx="11" transform="rotate(12 467 155)" fill="#f8f9eb" stroke="#b5c59c"/><path d="m446 140 13 10-13 10m26-18h18m-18 13h13" stroke="#94aa78" stroke-width="2.5" fill="none" stroke-linecap="round"/><text x="455" y="181" fill="#95a57e" font-size="8" font-family="monospace">QUERY</text></g>
+   <g class="drift"><rect x="458" y="278" width="90" height="50" rx="25" fill="#f9f9e9" stroke="#bbc9a4"/><circle cx="480" cy="302" r="8" stroke="#94a778" fill="none"/><path d="m486 308 6 6" stroke="#94a778"/><text x="500" y="307" fill="#8b9c73" font-size="9" font-family="monospace">0.92</text></g>
+   <path d="m88 280 4 10 10 4-10 4-4 10-4-10-10-4 10-4zM388 89l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM495 393l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#d6c67d"/>
+   <ellipse cx="301" cy="461" rx="159" ry="18" fill="#bdc89f" opacity=".35" filter="url(#shadow)"/>
+   <g class="drift2">
+    <path d="M171 413c-31 2-42-32-16-48-8-26 26-45 45-27 11-37 68-37 81-5 26-28 67-12 71 12 30-15 66 4 64 27 42 1 45 45 17 54-52 16-213 20-262-13Z" fill="url(#cloud)" stroke="#c3cda9" stroke-width="1.6"/>
+    <path d="M199 414c47 14 140 15 196 1" stroke="#d3dcbf" fill="none"/>
+    <path d="M236 353q-31 30-12 42l30-8 13-29M307 361q18 32 38 22l-4-28" fill="#d5be91" stroke="#b7aa83" stroke-width="1.5"/>
+    <path d="M222 386q-16 16 3 20l27-8-1-14M325 377q4 17 24 14l7-13-20-9" fill="#71855a" stroke="#5f754d" stroke-width="1.5"/>
+    <path d="M211 307q-12 11-3 24-12 16 6 26 5 17 22 11 9 15 24 6 17 13 31-1 19 7 27-9 22 1 22-16 19-17 0-33" fill="url(#wool)" stroke="#c6c6a6" stroke-width="1.8"/>
+    <path d="m213 248-26-17q-11-9-12 5-2 23 31 34M332 249l23-17q13-9 13 6 0 18-29 31" fill="#ddc59a" stroke="#b3a786" stroke-width="1.5"/>
+    <path d="M211 242q-3-28 23-36 1-23 24-22 18-19 35-2 24-9 31 13 25 0 25 24 22 10 12 31" fill="url(#wool)" stroke="#c8c8a8" stroke-width="1.8"/>
+    <path d="M215 247q-14 34 11 63 25 27 69 15 42-11 42-51l-9-28q-57-30-113 1" fill="#efdcb4" stroke="#bfb391" stroke-width="1.8"/>
+    <path d="M211 239q-10 8-2 19 9 11 19 0 13 12 24-1 13 8 23-2 14 8 23-3 18 6 22-8 16 5 17-12" fill="url(#wool)" stroke="#c8c8a8" stroke-width="1.8"/>
+    <path d="M238 276q9-8 18 0M285 272q8-8 17-1" stroke="#6c7154" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="232" cy="289" rx="10" ry="5" fill="#dfb094" opacity=".65"/><ellipse cx="308" cy="285" rx="9" ry="5" fill="#dfb094" opacity=".65"/>
+    <path d="M263 292q9 7 17-1" fill="none" stroke="#9a8d68" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M242 318q24 14 50-2l-8 27q-14 14-28-1z" fill="#dfc46d" stroke="#c6af62" stroke-width="1.5"/><path d="m263 332 4-6 4 6-4 6z" fill="#fbf4cb"/>
+    <path d="M228 338q-22 11-10 25l29 6q15 1 16-10l-24-8M316 333q13-9 26 2l15 11-6 16-26-13" fill="#efdcb4" stroke="#bfb391" stroke-width="1.8"/>
+    <g transform="rotate(-18 351 311)"><path d="M350 344v40" stroke="#6f8755" stroke-width="12" stroke-linecap="round"/><path d="M350 344v40" stroke="#a9ba84" stroke-width="5" stroke-linecap="round"/><circle cx="350" cy="310" r="38" fill="#e3edd7" fill-opacity=".6" stroke="#748f5c" stroke-width="7"/><circle cx="350" cy="310" r="29" fill="none" stroke="#b2c49b" stroke-width="2"/><path d="m333 299 11-10" stroke="#fffdf0" stroke-width="4" stroke-linecap="round"/><path d="m340 314 8 8 15-20" stroke="#8ea875" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    <path d="M169 385q-19-18-9-35 25 9 9 35M175 399q-11-23 12-30 8 18-12 30" fill="url(#leaf)"/><path d="m170 404-4-43m8 40 10-23" stroke="#78925d" fill="none"/>
+   </g>
+   <g font-family="monospace" font-size="9" fill="#8ea079"><text x="81" y="373" transform="rotate(-12 81 373)">find a little wonder.</text><text x="381" y="469">relevance, explained.</text></g>
+   </svg>
+   <div class="hero-caption">a little curiosity, a world of answers.</div>
+  </div>
+ </div>
+ <div class="hero-bottom"><a href="#principles">向下探索 ↓</a><span>人工智能通识 · 个人学习成果 / 35</span></div>
+</section>
+
+<section class="section principles" id="principles"><div class="inner">
+ <div class="section-no"><span>01 / UNDER THE HOOD</span><span>把一次搜索拆开来看</span></div>
+ <div class="section-title"><div><div class="eyebrow">FROM PAGES TO ANSWERS</div><h2>答案出现之前，<br>发生了什么？</h2></div><p>搜索不是在输入之后才开始的。<br>资料先被收集和整理，查询到来时，<br>系统才从候选内容中筛选出合适的结果。</p></div>
+ <div class="pipeline" aria-label="搜索引擎的四个步骤">
+  <button class="step" data-step="0" aria-pressed="true"><span class="step-num">01 <span>↗</span></span><svg class="step-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="8" width="27" height="32" rx="4" stroke="currentColor"/><path d="M15 18h12m-12 7h12m-12 7h8m13-17 5 5-5 5m-5-5h10" stroke="currentColor" stroke-width="1.5"/></svg><strong>收集</strong><span>让网页成为可搜索的资料</span></button>
+  <button class="step" data-step="1" aria-pressed="false"><span class="step-num">02 <span>↗</span></span><svg class="step-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M9 12h11v6H9zm0 18h11v6H9zM29 7h11v6H29zm0 14h11v6H29zm0 14h11v6H29zM20 15h5v23h4m-9-5h5M25 10h4m-4 14h4" stroke="currentColor" stroke-width="1.5"/></svg><strong>索引</strong><span>从一个词，找到一组文档</span></button>
+  <button class="step" data-step="2" aria-pressed="false"><span class="step-num">03 <span>↗</span></span><svg class="step-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="21" cy="21" r="12" stroke="currentColor" stroke-width="1.5"/><path d="m30 30 10 10M15 21h12m-6-6v12" stroke="currentColor" stroke-width="1.5"/></svg><strong>匹配</strong><span>理解输入，召回候选内容</span></button>
+  <button class="step" data-step="3" aria-pressed="false"><span class="step-num">04 <span>↗</span></span><svg class="step-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M9 12h25M9 23h19M9 34h12m15-14v20m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.5"/></svg><strong>排序</strong><span>把更相关的答案放在前面</span></button>
+ </div>
+ <div class="step-detail" aria-live="polite"><div><h3 id="step-title"></h3><p id="step-text"></p></div><pre class="detail-code" id="step-code"></pre></div>
+ <p class="scope-note"><b>本次实现范围：</b>使用12篇自编教学短文，实际完成分词、倒排索引、候选召回、相关性排序与评估。网页爬虫、真实互联网搜索、向量模型和 PageRank 只作为拓展知识介绍。</p>
+</div></section>
+
+<section class="section lab" id="lab"><div class="inner">
+ <div class="section-no"><span>02 / TRY IT YOURSELF</span><span>让原理在一次搜索中发生</span></div>
+ <div class="section-title"><div><div class="eyebrow">A SMALL, EXPLAINABLE SEARCH ENGINE</div><h2>你来提问，<br>看看它怎样寻找。</h2></div><div><p>试着更换查询或排序方法，再展开评分依据。<br>每一个结果，都有可以追溯的理由。</p><div class="lab-top"><i class="status-dot"></i> 12篇自编文档 · 本地真实计算 · 无需联网</div></div></div>
+ <div class="workbench">
+  <div class="lab-main">
+   <form id="search-form" class="search-box"><label class="sr-only" for="query">搜索教学文档</label><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="1.6"/></svg><input id="query" type="search" value="搜索引擎 排序" placeholder="输入你想了解的内容…" maxlength="150" autocomplete="off"><button type="submit">搜索 ↗</button></form>
+   <div class="suggestions"><span>试着搜</span><button class="chip" data-query="神经网络 学习">神经网络</button><button class="chip" data-query="语音识别 文字">语音识别</button><button class="chip" data-query="借书">借书</button><button class="chip" data-query="环保">环保</button><button class="chip" id="open-corpus">查看文档集 ↗</button></div>
+   <div class="result-meta"><span id="result-count" role="status" aria-live="polite"></span><label><span class="sr-only">筛选文档类别</span><select id="category"><option>全部</option><option>人工智能</option><option>校园生活</option><option>绿色生活</option><option>数字素养</option></select></label></div>
+   <div id="results" class="results"></div><div class="more-row"><button class="quiet" id="show-more" hidden>显示其余结果 ↓</button></div>
+  </div>
+  <aside class="lab-side" aria-label="检索参数与过程">
+   <div class="side-panel"><h3>调整你的搜索 <span>CONTROLS</span></h3><label class="field">检索方法<select id="method"><option value="bm25">BM25 · 词频与长度平衡</option><option value="tfidf">TF-IDF · 余弦相似度</option><option value="boolean">布尔 OR · 按匹配词数</option></select></label>
+    <div id="bm25-params"><label class="field"><span class="range-head">词频饱和 k₁ <output id="k1-value">1.20</output></span><input id="k1" type="range" min="0.2" max="3" step="0.1" value="1.2"></label><label class="field"><span class="range-head">长度归一化 b <output id="b-value">0.75</output></span><input id="b" type="range" min="0" max="1" step="0.05" value="0.75"></label></div>
+    <hr class="divider"><label class="check-label"><input type="checkbox" id="expand">开启同义词扩展</label><p class="hint">小型人工词表：借书→图书借阅／图书馆，环保→绿色生活／低碳出行／垃圾分类等；仅扩展查询，不调用AI模型。</p>
+    <p class="hint" id="method-note"></p>
+   </div>
+   <div class="side-panel"><h3>这次搜索的路径 <span>QUERY TRACE</span></h3><div class="small muted">① 分词与扩展</div><div class="token-list" id="tokens"></div><div class="index-list" id="posting-lists"></div><hr class="divider"><p class="hint" id="trace-summary"></p></div>
+   <p class="side-foot">分词采用固定词表最长匹配，未收录的汉字按单字处理。不同方法的分数尺度不同，分数不代表正确概率，也不表示网页可信度。</p>
+  </aside>
+ </div>
+</div></section>
+
+<section class="section research" id="research"><div class="inner">
+ <div class="section-no"><span>03 / ASK, COMPARE, REFLECT</span><span>从“能搜到”走向“为什么”</span></div>
+ <div class="section-title"><div><div class="eyebrow">MY RESEARCH QUESTIONS</div><h2>搜索的好坏，<br>怎样才能说清楚？</h2></div><p>我的研究问题：在同一文档集上，不同排序方法和查询表达会怎样改变结果？<br>用固定查询做对照，再检查每一次评分。</p></div>
+ <div class="study-grid">
+  <article class="question"><div class="question-num">QUESTION 01 / RANKING</div><h3>出现得多，就一定更相关吗？</h3><p>布尔 OR 只关心命中几个不同查询词。TF-IDF 引入词的区分度，再用余弦相似度比较向量。BM25 还让词频收益逐渐饱和，并校正文档长度。试搜“隐私 个人信息”，观察三种方法的第一名和词项贡献。</p><button class="quiet" data-scenario="rank">去比较三种方法 ↗</button></article>
+  <article class="question"><div class="question-num">QUESTION 02 / VOCABULARY GAP</div><h3>“借书”为什么可能搜不到？</h3><p>文档里可能写的是“图书借阅”。关闭扩展时，“借书”和“图书借阅”是不同的词；开启小型人工同义词表后，就能召回相关文档。这说明字面匹配有局限，但人工扩展也不能代替真正的语义理解。</p><button class="quiet" data-scenario="synonym">试试“借书”这组对照 ↗</button></article>
+ </div>
+ <div class="eval-box" style="margin-top:8px"><h3>固定条件下，我观察到了什么？</h3><p class="hint">下表每次打开页面时实际重算：12篇短文、7组预设查询、全类别；BM25固定k₁=1.2、b=0.75。开关分别表示人工同义词扩展，不随上方参数变化。</p><div class="table-wrap"><table><caption class="sr-only">三种方法在同义词扩展开关下的固定对照结果</caption><thead><tr><th>方法</th><th>扩展</th><th>平均P@3</th><th>平均R@3</th><th>MRR</th></tr></thead><tbody id="baseline-body"></tbody></table></div><p class="hint">观察：关闭扩展时，“借书”和“环保”均无结果；开启后分别命中D07与D10／D11。布尔OR在“隐私 个人信息”查询中因命中数相同而按ID排序，把D06排在D12前；TF-IDF和BM25把预设相关的D12排在首位。本样本中后两种方法的汇总指标相同，不能据此选出普遍最优的方法。</p></div>
+ <div class="eval-box">
+  <div class="eval-head"><div><h3>把“感觉不错”，变成可检查的结果。</h3><p class="hint">7组固定查询，相关文档由本项目人工指定；每行的“预设相关文档”即完整标注。评估使用当前方法、k₁、b与扩展开关，检索全部类别。</p></div><button id="run-eval" class="primary">运行对照评估 ↗</button></div>
+  <div class="metrics"><div class="metric"><span class="small">平均 P@3</span><strong id="metric-p">—</strong><small>前三位相关数 ÷ 3</small></div><div class="metric"><span class="small">平均 Recall@3</span><strong id="metric-r">—</strong><small>前三位相关数 ÷ 预设相关总数</small></div><div class="metric"><span class="small">MRR</span><strong id="metric-m">—</strong><small>首篇相关结果排名倒数的均值</small></div></div>
+  <p class="hint" id="eval-config" role="status" aria-live="polite">点击“运行对照评估”，生成本次真实计算结果。</p>
+  <div class="table-wrap"><table><caption class="sr-only">七组查询的相关性评估</caption><thead><tr><th>查询</th><th>预设相关文档</th><th>实际前三位</th><th>P@3</th><th>R@3</th><th>RR</th></tr></thead><tbody id="eval-body"></tbody></table></div>
+  <p class="hint">不足3条时按空位不相关计算P@3；没有相关结果时RR=0。只有少量相关文档时，即使排在第一位，P@3也未必高。语料与标注很小，结果只用于检验本演示，不支持断言某种算法普遍更优。</p>
+ </div>
+ <details style="margin-top:25px"><summary>展开算法公式与实现约定</summary><div class="formula">BM25(q,d) = Σ IDF(t) · f(t,d)(k₁+1) / [f(t,d)+k₁(1−b+b·|d|/avgdl)]<br>IDF(t) = ln[1 + (N−df(t)+0.5)/(df(t)+0.5)]<br><br>TF-IDF: w(t,d) = (1+ln f(t,d)) · [ln((N+1)/(df(t)+1))+1]，f=0 时 w=0<br>查询去重后每个词的TF=1；score = cos(w(q), w(d))<br><br>布尔OR：召回任一词命中的文档，按命中的不同查询词数排序。<br>共同约定：标题与正文合并；全语料统计IDF和平均长度；查询去重；同分按文档ID升序。</div><p class="hint">f为词频，df为含该词的文档数，N为文档总数，|d|为分词后的文档长度。增大k₁通常使重复词的收益饱和得更慢；b=0时不做长度校正。教材中也有其他IDF变体，这里采用上面明确列出的平滑公式。</p></details>
+ <div class="study-grid" style="margin-top:26px"><article class="question"><div class="question-num">BEYOND THIS DEMO / SEMANTIC SEARCH</div><h3>真实AI搜索，还能多走一步。</h3><p>向量检索可以把查询与文档编码成向量，寻找语义相近的内容；重排序模型再比较查询与候选内容。实际系统也会组合关键词与向量检索。相似度高仍不保证内容真实，资料核查不能省略。</p></article><article class="question"><div class="question-num">LIMITATIONS / WHAT I LEARNED</div><h3>排序在前，不等于一定正确。</h3><p>这个实验没有测量网页权威性、时效性和用户满意度。固定词表会影响中文匹配，短文档集不能代表互联网。后续可扩充语料、增加独立人工标注，再评估同义表达、多义词与长文档表现。</p></article></div>
+ <div class="references"><h3>参考与延伸阅读</h3><ol><li>Manning, Raghavan & Schütze. <i>Introduction to Information Retrieval</i>, Cambridge University Press, 2008. <a href="https://nlp.stanford.edu/IR-book/" target="_blank" rel="noopener noreferrer">教材主页 ↗</a> · 第1章倒排索引、第6章向量评分、第8章评估、第11章概率检索。</li><li>Robertson & Zaragoza. “The Probabilistic Relevance Framework: BM25 and Beyond”, 2009. <a href="https://doi.org/10.1561/1500000019" target="_blank" rel="noopener noreferrer">DOI / BM25原理 ↗</a></li><li>Reimers & Gurevych. “Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks”, EMNLP-IJCNLP, 2019. <a href="https://aclanthology.org/D19-1410/" target="_blank" rel="noopener noreferrer">论文 / 语义向量拓展 ↗</a></li></ol></div>
+</div></section>
+
+<section class="section" id="notes"><div class="inner">
+ <div class="section-no"><span>04 / MY LEARNING JOURNAL</span><span>留下一点自己的发现</span></div>
+ <div class="notes-grid"><div class="notes-copy"><div class="eyebrow">LEARNING IS A PROCESS OF FINDING</div><h2>把一次搜索，<br>变成一次理解。</h2><p>这次探索让我把搜索拆成了可以观察的步骤。关键词命中解释了“为什么被找到”，排序分数解释了“为什么排在前面”，对照评估则提醒我检查结论成立的条件。</p><div class="takeaway"><span>01 / 原理</span><p>先建立索引，再匹配和排序；搜索前已经做了很多准备。</p></div><div class="takeaway"><span>02 / 实验</span><p>同一问题换一种表达，就可能得到不同结果。</p></div><div class="takeaway"><span>03 / 判断</span><p>相关性、可信度和正确性，是需要分别检查的事情。</p></div></div>
+  <div class="note-form"><h3>我的观察手记</h3><div class="two-fields"><label class="field">姓名（选填）<input id="student-name" type="text" maxlength="40" placeholder="填写你的姓名" autocomplete="off"></label><label class="field">学号（选填）<input id="student-id" type="text" maxlength="40" placeholder="填写你的学号" autocomplete="off"></label></div><label class="field">记录一组你亲自完成的对照<textarea id="journal" maxlength="6000" placeholder="我搜索了什么？更换方法或开关后，哪条结果发生了变化？我认为原因是什么？还有哪些局限？"></textarea></label><div class="note-actions"><button id="save-note" class="primary">保存手记 <span>✓</span></button><button id="export-report" class="quiet">导出实验报告 ↓</button></div><p class="save-state" id="save-state" role="status" aria-live="polite">手记仅在你点击保存后写入当前浏览器；不会上传姓名或学号。</p><div class="submission">建议展示顺序：介绍选题 → 演示搜索 → 展开评分 → 比较“借书”开关 → 运行评估 → 说明你的观察。<br>导出的 Markdown 报告包含参数、当前结果、全部评分贡献、7组评估及个人手记。</div></div>
+ </div>
+ <footer class="footer"><span>云端寻知所 · 人工智能通识学习成果 / 选题35 搜索引擎</span><span>自编语料 · 本地计算 · 保持好奇　<a href="#home">回到云端 ↑</a></span></footer>
+</div></section>
+</main>
+<dialog id="corpus-dialog" aria-labelledby="corpus-title"><div class="dialog-head"><div><div class="eyebrow" style="margin-bottom:6px">OUR LITTLE COLLECTION</div><h2 id="corpus-title">12篇教学文档</h2></div><button id="close-corpus" aria-label="关闭文档集">×</button></div><p class="hint">这些短文为演示检索自编，未采集任何真实用户信息。检索时将标题与正文合并分词，标题不另加权。ID用于追踪搜索与评估结果。</p><div id="corpus-list"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>'use strict';
+// Teaching corpus: authored for this project, not pages crawled from the web.
+const DOCS = [
+ {id:'D01',title:'搜索引擎，怎样找到答案？',category:'人工智能',text:'搜索引擎通过爬虫发现网页，使用倒排索引组织文档。用户提交查询后，系统先检索候选文档，再根据相关性进行排序。关键词检索可以使用 TF-IDF 和 BM25。网页链接分析、语义理解和重排序也能帮助系统改善搜索结果。'},
+ {id:'D02',title:'神经网络为什么能学习',category:'人工智能',text:'神经网络由相互连接的人工神经元构成。训练使用样本计算损失，通过反向传播计算梯度，再更新权重。深度学习使用多层神经网络学习数据表示。学习效果需要用独立测试数据评估，训练表现好不代表泛化能力好。'},
+ {id:'D03',title:'把声音变成文字：语音识别',category:'人工智能',text:'语音识别将音频转换成文字。系统需要处理声音特征、语言信息、口音和噪声。语音识别可以用于会议记录、字幕和语音输入。识别声音内容与通过声纹确认身份是不同任务。录音前应征得相关人员同意。'},
+ {id:'D04',title:'机器翻译如何跨越语言',category:'人工智能',text:'机器翻译把一种语言的文字转换成另一种语言。神经网络和注意力机制帮助模型利用上下文。翻译系统需要处理词义歧义、语序和文化差异。评价机器翻译时应检查准确性、流畅性以及专有名词，不能只看句子是否通顺。'},
+ {id:'D05',title:'计算机视觉与图像识别',category:'人工智能',text:'计算机视觉研究如何从图像和视频中提取信息。图像分类回答图片属于什么类别，目标检测同时定位物体。图像识别可用于农作物监测、工业质检与辅助分析。光照变化和训练数据偏差会影响识别效果。'},
+ {id:'D06',title:'生成式人工智能：创作与核查',category:'人工智能',text:'生成式人工智能可以生成文字、图像或音频。语言模型依据上下文预测后续内容，生成流畅文字并不保证事实准确。使用人工智能辅助学习时，应核对来源、保护隐私，并对课程要求的人工智能使用情况作出说明。'},
+ {id:'D07',title:'图书馆检索与阅读指南',category:'校园生活',text:'图书馆提供图书、期刊和学习空间。查找资料时可以先提取主题关键词，再使用书名、作者和主题词检索。图书借阅前应检查馆藏位置与可借状态。论文阅读应记录文献信息，区分作者观点和证据，并规范标注引用。'},
+ {id:'D08',title:'校园运动与跑步入门',category:'校园生活',text:'校园运动可以从规律步行和慢跑开始。跑步前应热身，根据个人体能逐步增加运动量。运动后注意休息和补水。跑步计划需要结合身体状况，避免突然增加强度；出现不适应停止运动并寻求专业帮助。'},
+ {id:'D09',title:'把学习计划落到每天',category:'校园生活',text:'时间管理可以从明确学习目标开始。把大型任务拆分为能够完成的小步骤，为复习安排固定时间。学习计划需要预留调整空间，并定期记录完成情况。集中注意力、减少通知干扰和适当休息，有助于维持学习节奏。'},
+ {id:'D10',title:'垃圾分类，从日常小事开始',category:'绿色生活',text:'垃圾分类有助于资源回收和合理处置。纸张、金属和部分塑料可以回收，投放前应参考当地垃圾分类规定。废电池等物品需按当地要求处理。减少一次性用品和重复使用物品，也是绿色生活的重要实践。'},
+ {id:'D11',title:'低碳出行的三种选择',category:'绿色生活',text:'低碳出行可以选择步行、骑行和公共交通。短距离步行有益于增加日常活动，骑行应注意交通规则与头盔使用。公共交通可以减少单人驾车需求。具体碳排放与距离、车辆类型、能源结构和乘坐人数有关。'},
+ {id:'D12',title:'数字生活中的隐私保护',category:'数字素养',text:'隐私保护需要谨慎对待个人信息。使用搜索引擎、社交平台和人工智能工具时，应留意数据收集范围。账号应使用独立密码并开启多因素验证。不要随意公开身份证、位置和他人的录音；安装软件前应检查权限。'}
+];
+
+const STOP = new Set(['的','了','和','与','及','或','是','在','把','从','为','到','对','个','中','后','前','再','并','也','有','可以','需要','通过','使用','进行','如何','怎样','什么','怎么']);
+const LEXICON = [...new Set(('搜索引擎 爬虫 网页 倒排索引 索引 文档 查询 检索 关键词 相关性 排序 链接分析 语义 理解 重排序 神经网络 人工神经元 训练 样本 损失 反向传播 梯度 权重 深度学习 数据 表示 学习 独立 测试 评估 泛化 能力 语音识别 音频 转换 文字 声音 特征 语言 口音 噪声 会议记录 字幕 语音输入 声纹 身份 录音 同意 机器翻译 注意力机制 上下文 词义 歧义 语序 文化 差异 准确性 流畅性 专有名词 计算机视觉 图像识别 图像 视频 图像分类 图片 类别 目标检测 定位 物体 农作物 监测 工业 质检 辅助 分析 光照 变化 偏差 识别 生成式人工智能 生成式 人工智能 创作 核查 语言模型 预测 内容 事实 准确 来源 隐私 课程 图书馆 图书 期刊 空间 资料 主题 作者 主题词 图书借阅 借阅 馆藏 位置 可借 论文 阅读 文献 观点 证据 引用 校园运动 校园 运动 跑步 规律 步行 慢跑 热身 个人 体能 运动量 休息 补水 跑步计划 计划 身体 状况 强度 不适 专业 帮助 时间管理 学习目标 任务 复习 时间 学习计划 调整 记录 完成 注意力 通知 干扰 节奏 垃圾分类 资源 回收 处置 纸张 金属 塑料 当地 规定 废电池 一次性用品 重复 绿色生活 低碳出行 出行 低碳 骑行 公共交通 短距离 交通规则 头盔 单人 驾车 碳排放 距离 车辆 类型 能源 结构 人数 数字生活 隐私保护 个人信息 社交平台 工具 收集 范围 账号 密码 多因素验证 身份证 软件 权限 借书 查找 环保 翻译 电脑 看图 语音 笔记').split(' '))].sort((a,b)=>b.length-a.length||a.localeCompare(b));
+const SYNONYMS = {借书:['图书借阅','图书馆'],环保:['绿色生活','低碳出行','垃圾分类'],翻译:['机器翻译'],看图:['图像识别'],笔记:['会议记录']};
+function tokenize(input){
+ const s=String(input).normalize('NFKC').toLowerCase(); let i=0, tokens=[];
+ while(i<s.length){
+  const en=s.slice(i).match(/^[a-z0-9]+(?:-[a-z0-9]+)*/);
+  if(en){tokens.push(en[0]);i+=en[0].length;continue;}
+  if(!/[\u3400-\u9fff]/.test(s[i])){i++;continue;}
+  const word=LEXICON.find(w=>s.startsWith(w,i));
+  if(word){if(!STOP.has(word))tokens.push(word);i+=word.length;}
+  else {if(!STOP.has(s[i]))tokens.push(s[i]);i++;}
+ }
+ return tokens;
+}
+const TOKENIZED=DOCS.map(d=>tokenize(d.title+'。'+d.text));
+const COUNTS=TOKENIZED.map(ts=>{const out={};for(const t of ts)out[t]=(out[t]||0)+1;return out;});
+const DF={};COUNTS.forEach(c=>Object.keys(c).forEach(t=>DF[t]=(DF[t]||0)+1));
+const AVG=TOKENIZED.reduce((n,ts)=>n+ts.length,0)/DOCS.length;
+const INDEX={};COUNTS.forEach((c,i)=>Object.keys(c).forEach(t=>(INDEX[t]??=[]).push(DOCS[i].id)));
+const idfBM=t=>Math.log(1+(DOCS.length-(DF[t]||0)+0.5)/((DF[t]||0)+0.5));
+const idfTF=t=>Math.log((DOCS.length+1)/((DF[t]||0)+1))+1;
+function queryTerms(query,expand=false){
+ const original=[...new Set(tokenize(query))];
+ const expanded=expand?[...new Set(original.flatMap(t=>SYNONYMS[t]||[]))].filter(t=>!original.includes(t)):[];
+ return {original,expanded,all:[...original,...expanded]};
+}
+function search(query,{method='bm25',expand=false,b=0.75,k1=1.2,category='全部'}={}){
+ const terms=queryTerms(query,expand);const q=terms.all;
+ if(!q.length)return {terms,results:[]};
+ // Boolean OR and BM25 use a union of posting lists; TF-IDF cosine includes query OOV terms in its norm.
+ const candidateIDs=new Set(q.flatMap(t=>INDEX[t]||[]));
+ const queryNorm=Math.sqrt(q.reduce((s,t)=>s+idfTF(t)**2,0));
+ const results=[];
+ DOCS.forEach((doc,i)=>{
+  if(!candidateIDs.has(doc.id)||(category!=='全部'&&category!==doc.category))return;
+  const tf=COUNTS[i],len=TOKENIZED[i].length;
+  let contributions=q.map(term=>{
+   const f=tf[term]||0,df=DF[term]||0;
+   if(method==='boolean')return {term,tf:f,df,idf:0,value:f?1:0};
+   if(method==='tfidf'){
+    const docNorm=Math.sqrt(Object.entries(tf).reduce((s,[t,n])=>s+((1+Math.log(n))*idfTF(t))**2,0));
+    return {term,tf:f,df,idf:idfTF(term),value:f?((1+Math.log(f))*idfTF(term)**2)/(docNorm*queryNorm):0};
+   }
+   const idf=idfBM(term),den=f+k1*(1-b+b*len/AVG);
+   return {term,tf:f,df,idf,value:f?idf*(f*(k1+1)/den):0};
+  });
+  const score=contributions.reduce((s,c)=>s+c.value,0);
+  if(score>0)results.push({...doc,score,contributions,length:len});
+ });
+ results.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
+ return {terms,results};
+}
+// A small, declared relevance set for checking a teaching implementation. Not a benchmark.
+const TASKS=[
+ {query:'搜索引擎 排序',relevant:['D01']},
+ {query:'神经网络 学习',relevant:['D02']},
+ {query:'语音识别 文字',relevant:['D03']},
+ {query:'图书馆 检索',relevant:['D07']},
+ {query:'隐私 个人信息',relevant:['D12']},
+ {query:'借书',relevant:['D07']},
+ {query:'环保',relevant:['D10','D11']}
+];
+function evaluate(options){
+ const rows=TASKS.map(t=>{
+  const ranked=search(t.query,options).results.map(d=>d.id),top=ranked.slice(0,3);
+  const hits=top.filter(id=>t.relevant.includes(id)).length;
+  const rank=ranked.findIndex(id=>t.relevant.includes(id))+1;
+  return {...t,top,hits,p3:hits/3,r3:hits/t.relevant.length,rr:rank?1/rank:0};
+ });
+ const mean=key=>rows.reduce((s,t)=>s+t[key],0)/rows.length;
+ return {rows,p3:mean('p3'),r3:mean('r3'),mrr:mean('rr')};
+}
+globalThis.SearchLab={DOCS,TOKENIZED,COUNTS,DF,INDEX,AVG,tokenize,queryTerms,search,TASKS,evaluate};
+</script><script>(() => {
+ const $=id=>document.getElementById(id),L=globalThis.SearchLab;
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const fmt=n=>n.toFixed(3);
+ const methodNames={bm25:'BM25',tfidf:'TF-IDF 余弦相似度',boolean:'布尔 OR'};
+ let lastSearch=null,lastEval=null,showAll=false;
+ const settings=()=>({method:$('method').value,expand:$('expand').checked,k1:+$('k1').value,b:+$('b').value});
+ const configText=o=>`${methodNames[o.method]}${o.method==='bm25'?` · k₁=${o.k1.toFixed(2)} · b=${o.b.toFixed(2)}`:''} · 同义词扩展${o.expand?'开启':'关闭'}`;
+ function highlight(text,terms){
+  const sorted=[...terms].sort((a,b)=>b.length-a.length);let out='',i=0;
+  while(i<text.length){const t=sorted.find(t=>text.slice(i,i+t.length).toLowerCase()===t);if(t){out+='<mark>'+esc(text.slice(i,i+t.length))+'</mark>';i+=t.length;}else out+=esc(text[i++]);}
+  return out;
+ }
+ function snippet(text,terms){
+  const first=Math.min(...terms.map(t=>text.toLowerCase().indexOf(t)).filter(i=>i>=0));
+  const start=Number.isFinite(first)?Math.max(0,first-25):0;
+  return (start?'…':'')+text.slice(start,start+120)+(text.length>start+120?'…':'');
+ }
+ function renderSearch(reset=true){
+  if(reset)showAll=false;
+  const opt=settings(),q=$('query').value.trim(),category=$('category').value;
+  $('k1-value').value=opt.k1.toFixed(2);$('b-value').value=opt.b.toFixed(2);
+  $('bm25-params').hidden=opt.method!=='bm25';
+  $('method-note').textContent=opt.method==='bm25'?'BM25分数是查询词贡献之和；文档越长并不自动越相关。':opt.method==='tfidf'?'使用对数词频、平滑IDF和余弦相似度；分数越大，词向量越接近。':'任一查询词命中即可召回；按不同命中词数排序，同分按文档ID排序。';
+  const start=performance.now(),output=L.search(q,{...opt,category});
+  const elapsed=performance.now()-start;
+  lastSearch={query:q,options:opt,category,...output};
+  $('result-count').textContent=q?`找到 ${output.results.length} 条结果 · ${methodNames[opt.method]} · ${elapsed.toFixed(1)} ms`:'输入一个关键词，开始探索';
+  $('tokens').innerHTML=output.terms.all.length?output.terms.original.map(t=>`<span class="token">${esc(t)}</span>`).join('')+output.terms.expanded.map(t=>`<span class="token expanded" title="由人工同义词表扩展">+ ${esc(t)}</span>`).join(''):'<span class="hint">等待输入有效词语</span>';
+  const terms=output.terms.all;
+  const candidates=[...new Set(terms.flatMap(t=>L.INDEX[t]||[]))];
+  $('posting-lists').innerHTML='<span class="small">② 倒排索引</span><br>'+terms.slice(0,8).map(t=>`${esc(t)} → ${esc((L.INDEX[t]||[]).join(', ')||'∅ 未命中')}`).join('<br>')+(terms.length>8?'<br>…其余词已参与计算':'');
+  $('trace-summary').textContent=`③ 召回 ${candidates.length} 篇候选文档 → ${category==='全部'?'全类别':category+'筛选'} → ${output.results.length} 篇参与展示；④ 按${methodNames[opt.method]}评分排序。`;
+  const subset=showAll?output.results:output.results.slice(0,4);
+  const max=output.results[0]?.score||1;
+  $('results').innerHTML=subset.length?subset.map((d,i)=>{
+   const matching=d.contributions.filter(c=>c.tf>0);
+   return `<article class="result" data-doc="${d.id}"><div class="result-top"><span>${String(i+1).padStart(2,'0')} / ${d.id} · ${esc(d.category)}</span><span>评分 ${fmt(d.score)}</span></div><h3>${highlight(d.title,terms)}</h3><p>${highlight(snippet(d.text,terms),terms)}</p><div class="scorebar" aria-hidden="true"><i style="width:${(d.score/max*100).toFixed(1)}%"></i></div><details><summary>为什么排在这里？ · 命中 ${matching.length} 个词</summary><p class="hint">分词长度：${d.length}；全库平均长度：${L.AVG.toFixed(2)}。${opt.method==='boolean'?'本方法每命中一个不同查询词，贡献1分。':'下表显示有贡献的查询词，分数为未四舍五入的贡献之和。'}</p><div class="table-wrap"><table class="contrib"><thead><tr><th>命中词</th><th>词频 f</th><th>文档频率 df</th><th>${opt.method==='boolean'?'IDF未使用':'IDF'}</th><th>贡献</th></tr></thead><tbody>${matching.map(c=>`<tr><td>${esc(c.term)}</td><td>${c.tf}</td><td>${c.df}</td><td>${opt.method==='boolean'?'—':fmt(c.idf)}</td><td>${fmt(c.value)}</td></tr>`).join('')}</tbody></table></div><p class="hint">${terms.length-matching.length}个查询词未在该文档命中，贡献为0。高分表示该方法下的相关性，不表示信息真实或可靠。</p><p class="fulltext">${highlight(d.text,terms)}</p></details></article>`;
+  }).join(''):`<div class="empty"><strong>${!q?'好奇心，从一个词开始。':'这里还没有找到答案。'}</strong>${!q?'输入关键词，或点选上方示例。':!terms.length?'输入中没有可检索词语。':category!=='全部'?'当前类别没有匹配文档，试试选择“全部”。':'试试更换关键词；搜索“借书”或“环保”时，可以开启右侧同义词扩展。'}</div>`;
+  $('show-more').hidden=showAll||output.results.length<=4;
+  $('show-more').textContent=`显示其余 ${Math.max(0,output.results.length-4)} 条结果 ↓`;
+  if(lastEval)markEvalStale();
+ }
+ function markEvalStale(){
+  if(!lastEval)return;
+  const stale=JSON.stringify(settings())!==JSON.stringify(lastEval.options);
+  $('eval-config').textContent=`${stale?'设置已改变，下方保留上次结果；请重新运行评估。上次：':'已完成：'}${configText(lastEval.options)} · 7组固定查询 · 全类别。`;
+ }
+ function runEval(){
+  const opt=settings(),result=L.evaluate(opt);lastEval={...result,options:opt};
+  $('metric-p').textContent=fmt(result.p3);$('metric-r').textContent=fmt(result.r3);$('metric-m').textContent=fmt(result.mrr);
+  $('eval-body').innerHTML=result.rows.map(r=>`<tr><td>${esc(r.query)}</td><td>${r.relevant.join(', ')}</td><td>${r.top.join(', ')||'无结果'}</td><td>${fmt(r.p3)}</td><td>${fmt(r.r3)}</td><td>${fmt(r.rr)}</td></tr>`).join('');
+  markEvalStale();return result;
+ }
+ const steps=[
+  ['先准备一个可搜索的世界。','真实搜索引擎通过爬虫发现和获取网页，还需要处理重复页面与更新。本项目先用12篇自编短文建立固定文档集，便于重复实验，也让每个结果都可检查。', '本次语料 / LOCAL COLLECTION\nD01 搜索引擎，怎样找到答案？\nD02 神经网络为什么能学习\nD03 把声音变成文字：语音识别\n… 共12篇；标题与正文合并检索'],
+  ['给每个词，做一张“地址卡”。','分词把连续文本拆成检索单元；倒排索引记录每个词出现在哪些文档中。查询时从词找到文档，比逐篇扫描更适合大规模检索。本实验用固定词表最长匹配，并去掉部分停用词。',()=>`倒排索引 / ACTUAL POSTINGS\n搜索引擎 → ${(L.INDEX['搜索引擎']||[]).join(', ')}\n神经网络 → ${(L.INDEX['神经网络']||[]).join(', ')}\n隐私 → ${(L.INDEX['隐私']||[]).join(', ')}\n词表规模：${Object.keys(L.INDEX).length} 个词项`],
+  ['从一句提问，找到候选文档。','查询采用与文档一致的分词规则，去重后查倒排表，再合并命中的文档。本实验采用“任一查询词命中”的召回方式；同义词开关可以额外加入预先指定的相关词。', '查询 / 借书\n分词 → [借书]\n关闭扩展 → 倒排表未收录 → 无候选\n开启扩展 → [借书, 图书借阅, 图书馆]\n候选 → D07'],
+  ['不只找到，还要比较相关程度。','BM25综合词频、词的区分度和文档长度；TF-IDF把词转成权重，再比较向量方向。排序只是相关性判断的一部分。真实搜索还会考虑语义、链接、时效、质量与用户需求。', '本次可比较 / RANKING METHODS\n布尔 OR → 命中了几个不同查询词？\nTF-IDF → 查询与文档的词向量有多接近？\nBM25 → 词频、区分度、长度如何平衡？\n同分规则 → 按文档ID升序']
+ ];
+ function setStep(n){const [title,text,code]=steps[n];$('step-title').textContent=title;$('step-text').textContent=text;$('step-code').textContent=typeof code==='function'?code():code;document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===n)));}
+ document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>setStep(+b.dataset.step)));
+ $('search-form').addEventListener('submit',e=>{e.preventDefault();renderSearch();});
+ ['method','expand','category','k1','b'].forEach(id=>$(id).addEventListener(id==='k1'||id==='b'?'input':'change',()=>renderSearch()));
+ $('query').addEventListener('input',()=>{if(!$('query').value.trim())renderSearch();});
+ document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{$('query').value=b.dataset.query;renderSearch();}));
+ $('show-more').addEventListener('click',()=>{showAll=true;renderSearch(false);});
+ $('run-eval').addEventListener('click',()=>{runEval();toast('已完成7组查询的实际评估');});
+ document.querySelectorAll('[data-scenario]').forEach(b=>b.addEventListener('click',()=>{$('query').value=b.dataset.scenario==='synonym'?'借书':'隐私 个人信息';$('method').value='bm25';$('expand').checked=false;$('category').value='全部';renderSearch();$('lab').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}));
+ $('corpus-list').innerHTML=L.DOCS.map((d,i)=>`<article class="corpus-item"><div class="eyebrow" style="margin-bottom:4px">${d.id} / ${esc(d.category)} / ${L.TOKENIZED[i].length} TOKENS</div><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p></article>`).join('');
+ $('open-corpus').addEventListener('click',()=>$('corpus-dialog').showModal());$('close-corpus').addEventListener('click',()=>$('corpus-dialog').close());
+ $('corpus-dialog').addEventListener('click',e=>{if(e.target===$('corpus-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
+ let timer;function toast(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3500);}
+ const noteKey='cloud-search-journal-v1';
+ try{const saved=JSON.parse(localStorage.getItem(noteKey)||'null');if(saved){$('student-name').value=saved.name||'';$('student-id').value=saved.id||'';$('journal').value=saved.journal||'';$('save-state').textContent='已恢复当前浏览器中保存的手记。';}}catch{$('save-state').textContent='当前环境不支持本地保存；仍可填写并导出实验报告。';}
+ ['student-name','student-id','journal'].forEach(id=>$(id).addEventListener('input',()=>{$('save-state').textContent='有尚未保存的修改；导出报告会包含当前填写的内容。';}));
+ $('save-note').addEventListener('click',()=>{try{localStorage.setItem(noteKey,JSON.stringify({name:$('student-name').value,id:$('student-id').value,journal:$('journal').value}));$('save-state').textContent='手记已保存到当前浏览器；清理浏览器数据可能会删除它，建议同时导出报告。';toast('已保存你的观察手记');}catch{$('save-state').textContent='本地保存不可用，请点击“导出实验报告”保留内容。';}});
+ const mdCell=s=>String(s).replace(/\|/g,'\\|').replace(/[\r\n]+/g,' ');
+ function makeReport(){
+  // Export always recomputes from visible query and current controls, even if not submitted yet.
+  renderSearch();const ev=runEval(),s=lastSearch,opt=settings();
+  const rows=ev.rows.map(r=>`| ${r.query} | ${r.relevant.join(', ')} | ${r.top.join(', ')||'无'} | ${fmt(r.p3)} | ${fmt(r.r3)} | ${fmt(r.rr)} |`).join('\n');
+  const rankText=s.results.length?s.results.map((d,i)=>`### ${i+1}. ${d.id} ${d.title}\n\n得分：${d.score.toFixed(6)}；分词长度：${d.length}。\n\n| 查询词 | 词频 | 文档频率 | IDF | 贡献 |\n| --- | ---: | ---: | ---: | ---: |\n${d.contributions.map(c=>`| ${mdCell(c.term)} | ${c.tf} | ${c.df} | ${opt.method==='boolean'?'未使用':c.idf.toFixed(6)} | ${c.value.toFixed(6)} |`).join('\n')}\n\n${d.text}`).join('\n\n'):'当前查询无结果。';
+  return `# 搜索引擎学习与实验报告\n\n姓名：${$('student-name').value||'未填写'}\n学号：${$('student-id').value||'未填写'}\n生成时间：${new Date().toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})}（北京时间）\n选题：35 · 搜索引擎 / 信息检索\n\n## 研究问题\n\n在同一文档集上，不同排序方法和查询表达会怎样改变结果？\n\n## 方法与范围\n\n12篇自编教学短文；标题与正文合并；词表最长匹配，未知汉字按单字切分；部分停用词被移除；固定倒排索引；查询去重；同分按文档ID升序。BM25、TF-IDF余弦和布尔OR均在浏览器内实际计算。本项目未实现网页爬虫、向量模型或真实互联网检索。\n\n## 当前实验\n\n查询：${s.query||'空'}\n配置：${configText(opt)}\n类别：${s.category}\n平均文档长度：${L.AVG.toFixed(6)}\n原始词：${s.terms.original.join('、')||'无'}\n扩展词：${s.terms.expanded.join('、')||'无'}\n匹配文档：${s.results.length}篇\n\n${rankText}\n\n## 固定查询评估\n\n相关性由项目人工指定，用全部类别检索。平均P@3=${fmt(ev.p3)}，平均Recall@3=${fmt(ev.r3)}，MRR=${fmt(ev.mrr)}。\n\n| 查询 | 预设相关文档 | 实际前三位 | P@3 | R@3 | RR |\n| --- | --- | --- | ---: | ---: | ---: |\n${rows}\n\n不足3条时空位按不相关计；RR在无相关结果时为0。该评估集很小且含教学设计，不能代表互联网搜索质量，不能据此断言某种算法普遍更好。\n\n## 我的观察手记\n\n${$('journal').value||'尚未填写。请根据本人实际操作补充。'}\n\n## 参考与延伸阅读\n\n1. Manning, Raghavan & Schütze. Introduction to Information Retrieval. Cambridge University Press, 2008. https://nlp.stanford.edu/IR-book/\n2. Robertson & Zaragoza. The Probabilistic Relevance Framework: BM25 and Beyond. 2009. https://doi.org/10.1561/1500000019\n3. Reimers & Gurevych. Sentence-BERT. EMNLP-IJCNLP, 2019. https://aclanthology.org/D19-1410/\n`;
+ }
+ $('export-report').addEventListener('click',()=>{const blob=new Blob(['\ufeff',makeReport()],{type:'text/markdown;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='搜索引擎-我的实验报告.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('实验报告已导出');});
+ const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.nav a').forEach(a=>{const active=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}});},{rootMargin:'-20% 0px -65% 0px',threshold:0});
+ document.querySelectorAll('main>section').forEach(s=>observer.observe(s));
+ $('baseline-body').innerHTML=['boolean','tfidf','bm25'].flatMap(method=>[false,true].map(expand=>{const v=L.evaluate({method,expand,k1:1.2,b:0.75});return `<tr><td>${methodNames[method]}</td><td>${expand?'开启':'关闭'}</td><td>${fmt(v.p3)}</td><td>${fmt(v.r3)}</td><td>${fmt(v.mrr)}</td></tr>`;})).join('');
+ globalThis.SearchLabUI={settings,renderSearch,runEval,makeReport};
+ setStep(0);renderSearch();
+})();
+</script>
+</body></html>
